@@ -1,0 +1,41 @@
+ALGORITHM chekpoint2
+VAR
+    ensemble1 : ARRAY_OF INTEGER[4];
+    ensemble2 : ARRAY_OF INTEGER[5];
+    n1, n2: INTEGER
+    sum: INTEGER
+    i,s: INTEGER
+    dispo: BOOLEAN
+BEGIN
+    n1:= 4
+    n2:= 5
+    ensemble1:= [3, 1, 7, 9]
+    ensemble2:= [2, 4, 1, 9, 3]
+    sum:= 0           //  initialiser la somme  //
+
+    //  comparer les 2 ensembles  //
+
+    FOR i FROM 1 TO n1 STEP 1  DO
+        dispo:= FALSE
+    FOR s FROM 1 TO n2 STEP 1  DO
+        IF (ensemble1=ensemble2) THEN
+        dispo:= TRUE
+        END_IF
+    END_FOR 
+        IF (dispo:= FALSE) THEN
+        sum:= sum+ensemble1[i]
+    END_IF   
+    END_FOR
+
+FOR i FROM 1 TO n2 STEP 1  DO
+    dispo:= FALSE
+FOR s FROM 1 TO n1 STEP 1  DO
+    IF (ensemble2=ensemble1) THEN
+        dispo:= TRUE
+    END_IF
+END_FOR
+IF (dispo:=FALSE) THEN
+    sum:= sum+ensemble2[i]
+END_IF
+END_FOR
+END
